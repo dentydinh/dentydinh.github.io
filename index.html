@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>freeFOAM Studio — Direct 3D CAD &amp; OpenFOAM CFD Workstation</title>
+  <meta name="description" content="Open-source Windows x64 Direct 3D CAD and OpenFOAM v2412 CFD workstation built with Rust (egui/wgpu), C++20 (SMLib, OCCT, VTK), and zero-JSON FlatBuffers IPC.">
+  <meta name="theme-color" content="#0b1220">
+  <meta property="og:title" content="freeFOAM Studio — Direct 3D CAD &amp; OpenFOAM CFD Workstation">
+  <meta property="og:description" content="Native Rust + C++20 desktop workstation for Direct 3D B-Rep modeling, meshing, and WSL2 OpenFOAM v2412 CFD simulation. GNU GPL-3.0.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dentydinh.github.io/">
+  <meta property="og:image" content="https://dentydinh.github.io/assets/screens/cad-pull-workspace.png">
+  <link rel="icon" type="image/svg+xml" href="assets/freeFOAMLogo.svg">
+  <link rel="apple-touch-icon" href="assets/freeFOAMLogo256.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="freeFOAM Studio home">
+        <img src="assets/freeFOAMLogo.svg" alt="" width="34" height="34" class="brand-logo">
+        <span class="brand-text">
+          <span class="brand-name">freeFOAM <span class="brand-accent">Studio</span></span>
+          <span class="brand-sub">Direct 3D CAD &amp; OpenFOAM CFD</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="primaryNav" aria-label="Primary navigation">
+        <a href="#workspace">Workspace</a>
+        <a href="#features">Capabilities</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#api">API &amp; Init</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="https://github.com/dentydinh/freeFOAM" target="_blank" rel="noopener noreferrer" class="nav-external">
+          GitHub
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" id="navDownloadBtn" href="https://github.com/dentydinh/freeFOAM/releases/download/v0.1.0/freeFOAM-Studio-v0.1.0-win64.zip">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span id="navVersionText">Download v0.1.0</span>
+        </a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-badges">
+          <span class="pill pill-accent">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="heroReleaseBadge">v0.1.0 Preview</span>
+          </span>
+          <span class="pill">GNU GPL-3.0</span>
+          <span class="pill">Windows x64 + WSL2 OpenFOAM v2412</span>
+        </div>
+
+        <h1 class="hero-title">
+          Native 3D Direct CAD &amp;<br>
+          <span class="gradient-text">OpenFOAM CFD Workstation</span>
+        </h1>
+
+        <p class="hero-lead">
+          Built with a GPU-accelerated <strong>Rust (egui 0.38 / wgpu 30)</strong> studio frontend, a modular
+          <strong>C++20 B-Rep &amp; VTK 9.4</strong> geometry engine, and zero-JSON <strong>FlatBuffers</strong> IPC
+          bridging directly into WSL2 OpenFOAM v2412.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" id="heroDownloadBtn" href="https://github.com/dentydinh/freeFOAM/releases/download/v0.1.0/freeFOAM-Studio-v0.1.0-win64.zip">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span id="heroDownloadLabel">Download Windows x64 (56.8 MB)</span>
+          </a>
+          <a class="btn btn-secondary btn-lg" href="https://github.com/dentydinh/freeFOAM" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            <span>Source on GitHub</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#api">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>API &amp; Init Reference</span>
+          </a>
+        </div>
+
+        <div class="checksum-bar" aria-label="Release verification checksum">
+          <span class="checksum-tag">SHA-256</span>
+          <code id="releaseSha" class="checksum-value">bf65f1a001410ffdb0ff1f020cf02610da9aeb8ab4776bdf0d9873a122a085e0</code>
+          <button type="button" class="copy-chip" data-copy-target="releaseSha" aria-label="Copy SHA-256 checksum">Copy</button>
+          <a class="checksum-link" href="https://github.com/dentydinh/freeFOAM/releases/tag/v0.1.0" id="releaseNotesLink" target="_blank" rel="noopener noreferrer">Release Notes</a>
+        </div>
+
+        <dl class="metrics-strip">
+          <div class="metric-item">
+            <dt>Wire &amp; Storage</dt>
+            <dd>100% FlatBuffers</dd>
+          </div>
+          <div class="metric-item">
+            <dt>CAD Kernel</dt>
+            <dd>NVIDIA SMLib + OCCT</dd>
+          </div>
+          <div class="metric-item">
+            <dt>Post &amp; Mesh Engine</dt>
+            <dd>VTK 9.4 + OpenFOAM</dd>
+          </div>
+          <div class="metric-item">
+            <dt>Studio Stack</dt>
+            <dd>Rust egui / wgpu</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="workspace">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Live Desktop Captures</span>
+          <h2>One Workstation from B-Rep Modeling to OpenFOAM Solver</h2>
+          <p>Switch between direct modeling, precision 2D sketching, snappyHexMesh setup, and case browser views. Click any capture to inspect full resolution.</p>
+        </div>
+
+        <div class="showcase-card">
+          <div class="showcase-tabs" role="tablist" aria-label="Workspace screenshots">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="screenPanel" id="tab-pull" data-screen="pull">
+              3D Direct Pull &amp; B-Rep
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="screenPanel" id="tab-sketch" data-screen="sketch">
+              2D Sketch &amp; Dual-Dim OSNAP
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="screenPanel" id="tab-mesh" data-screen="mesh">
+              snappyHexMesh &amp; Patch Setup
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="screenPanel" id="tab-case" data-screen="case">
+              Case Browser (Light Mode)
+            </button>
+          </div>
+
+          <div class="showcase-stage" id="screenPanel" role="tabpanel" aria-labelledby="tab-pull">
+            <button type="button" class="stage-zoom-btn" id="stageZoomBtn" aria-label="Expand workspace screenshot">
+              <img
+                id="showcaseImg"
+                src="assets/screens/cad-pull-workspace.png"
+                alt="freeFOAM Studio 3D Direct Pull workspace with floating Pull tool panel, CAD geometry palette, and B-Rep solid viewport"
+                width="1440"
+                height="900"
+                loading="eager"
+              >
+              <span class="zoom-hint" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                Inspect full size
+              </span>
+            </button>
+          </div>
+
+          <div class="showcase-caption">
+            <div class="caption-copy">
+              <h3 id="showcaseTitle">Direct 3D Pull, Fillet, Chamfer &amp; Draft</h3>
+              <p id="showcaseDesc">Face normal gizmo aligned directly to SMLib B-Rep surface frames with live numeric HUD, non-blocking tool palettes, and atomic undo/redo history.</p>
+            </div>
+            <span class="caption-tag" id="showcaseTag">SMLib v1.0.2 · CADM Stream</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Core Engineering Stack</span>
+          <h2>Purpose-Built for High-Throughput CAD &amp; CFD Workflows</h2>
+          <p>Every subsystem avoids ad-hoc scripting layers and stringly-typed JSON bridges in favor of strict typed binary contracts.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            </div>
+            <h3>Direct 3D B-Rep Modeling</h3>
+            <p>Native SMLib v1.0.2 Pull, Extrude, Fillet, Chamfer, Draft, 6-DOF Move/Rotate/Scale, Split, Combine Boolean, Shell, Enclosure, Fluid Volume Extraction, and STEP/IGES/USD/SMB/STL I/O.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+            </div>
+            <h3>Precision 2D Sketcher</h3>
+            <p>Interactive sketch plane lock with <code>Tab</code> / <code>Space</code> / <code>Enter</code> dual-dimension constraints, endpoint/midpoint/perpendicular OSNAP, 2D Trim, Offset, Fillet, and instant planar solidify.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+            </div>
+            <h3>OpenFOAM v2412 Pipeline</h3>
+            <p>Explicit Named Patch boundary setup with zero regex guessing from patch names. Native emitters for <code>blockMesh</code>, <code>snappyHexMesh</code>, <code>cfMesh</code>, turbulence models, and solver dictionaries.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <h3>VTK 9.4 Visualization</h3>
+            <p>Hardware-accelerated mesh skin extraction, planar and crinkle section slicing, scalar field colormaps, and live solver residual monitoring streamed without blocking the UI thread.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3>Zero-JSON FlatBuffers IPC</h3>
+            <p>100% binary FlatBuffers across <code>.ffproj</code> projects, <code>.ffb</code> catalogs, WebSocket telemetry, and HTTP <code>/api/cad/rpc</code> with clean 8–10 significant-digit scalar serialization.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            </div>
+            <h3>WSL2 Terminal &amp; Engine Logs</h3>
+            <p>Dedicated embedded WSL2 ANSI console isolated from kernel diagnostics, paired with a bottom-bar Engine &amp; Command Log popover featuring All, Errors, SMLib, and Commands filters.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">System Architecture</span>
+          <h2>Modular Runtime Separation</h2>
+          <p>Dynamic Rust DLL boundaries keep UI iteration fast while heavy CAD tessellation, VTK slicing, and WSL2 solvers run out-of-process.</p>
+        </div>
+
+        <div class="arch-flow" role="region" aria-label="Three-tier runtime architecture">
+          <div class="arch-node">
+            <div class="arch-node-head">
+              <span class="arch-badge">Layer 1 · Rust Frontend</span>
+              <span class="arch-bin">dist/studio/</span>
+            </div>
+            <h3>freeFOAMStudio.exe</h3>
+            <ul class="arch-list">
+              <li><code>freeFOAMUiKit.dll</code> — Design tokens, DialogShell, Popovers</li>
+              <li><code>freeFOAMGpu.dll</code> — wgpu 30 PBR CAD &amp; VTK viewport</li>
+              <li><code>freeFOAMProtocol.dll</code> — Generated FlatBuffers bindings</li>
+              <li>Standalone 5s boot splash &amp; background process bootstrap</li>
+            </ul>
+          </div>
+
+          <div class="arch-connector" aria-hidden="true">
+            <span class="conn-label">FlatBuffers Binary<br>HTTP RPC + WS</span>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+
+          <div class="arch-node">
+            <div class="arch-node-head">
+              <span class="arch-badge arch-badge-cyan">Layer 2 · C++20 Engine</span>
+              <span class="arch-bin">dist/engine/</span>
+            </div>
+            <h3>freeFOAMEngine.exe</h3>
+            <ul class="arch-list">
+              <li><code>freeFOAMCad.dll</code> — NVIDIA SMLib v1.0.2 B-Rep ops</li>
+              <li><code>freeFOAMOcct.dll</code> — STEP / IGES CAD import &amp; export</li>
+              <li><code>freeFOAMVtk.dll</code> — VTK 9.4 static mesh &amp; slicing</li>
+              <li><code>freeFOAMCompute.dll</code> — ConPTY &amp; WSL2 process bridge</li>
+            </ul>
+          </div>
+
+          <div class="arch-connector" aria-hidden="true">
+            <span class="conn-label">ConPTY Bridge<br>OpenFOAM Dicts</span>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+
+          <div class="arch-node">
+            <div class="arch-node-head">
+              <span class="arch-badge arch-badge-green">Layer 3 · CFD Compute</span>
+              <span class="arch-bin">WSL2 Linux</span>
+            </div>
+            <h3>OpenFOAM v2412</h3>
+            <ul class="arch-list">
+              <li><code>blockMesh</code> / <code>snappyHexMesh</code> / <code>cfMesh</code></li>
+              <li><code>simpleFoam</code> / <code>pimpleFoam</code> / <code>rhoSimpleFoam</code></li>
+              <li><code>checkMesh</code> &amp; parallel MPI decomposition</li>
+              <li>Live stdout residual &amp; log streaming back to Studio</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="api">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Developer Reference Preview</span>
+          <h2>Initialization, Build &amp; FlatBuffers CAD RPC</h2>
+          <p>Real entrypoints from the repository. Dedicated multi-page technical documentation covering every RPC op and OpenFOAM emitter is planned next.</p>
+        </div>
+
+        <div class="code-shell">
+          <div class="code-header">
+            <div class="code-tabs" role="tablist" aria-label="Technical code snippets">
+              <button type="button" class="code-tab is-active" role="tab" aria-selected="true" aria-controls="codePanel-build" id="ctab-build" data-code="build">
+                Build &amp; Launch (PS1)
+              </button>
+              <button type="button" class="code-tab" role="tab" aria-selected="false" aria-controls="codePanel-rpc" id="ctab-rpc" data-code="rpc">
+                cadRpc.fbs (FlatBuffers)
+              </button>
+              <button type="button" class="code-tab" role="tab" aria-selected="false" aria-controls="codePanel-health" id="ctab-health" data-code="health">
+                Engine Init &amp; Health
+              </button>
+            </div>
+            <button type="button" class="copy-chip" id="codeCopyBtn" aria-label="Copy current code snippet">Copy</button>
+          </div>
+
+          <div class="code-panels">
+            <pre class="code-panel is-active" id="codePanel-build" role="tabpanel" aria-labelledby="ctab-build"><code>git clone https://github.com/dentydinh/freeFOAM.git
+cd freeFOAM
+
+.\scripts\buildAll.ps1 -Offline -Jobs 8
+
+python scripts/audit_ui_gate.py
+
+.\dist\studio\freeFOAMStudio.exe</code></pre>
+
+            <pre class="code-panel" id="codePanel-rpc" role="tabpanel" aria-labelledby="ctab-rpc" hidden><code>namespace ff.cad;
+
+enum CadRpcKind : ubyte {
+    Op = 0,
+    LiveOp = 1,
+    LoadCache = 2,
+    Probe = 3,
+    Import = 4
+}
+
+enum LivePhase : ubyte {
+    None = 0,
+    Update = 1,
+    Commit = 2,
+    Abort = 3
+}
+
+enum CadOpCode : ushort {
+    CreatePrimitive = 3,
+    MoveTransform = 9,
+    PullModify = 10,
+    CombineBoolean = 14,
+    SplitBody = 15,
+    ShellBody = 17,
+    ExtractFluidVolume = 18,
+    ShareTopology = 19,
+    QueryHandleFrame = 22,
+    SketchSolidify = 33
+}</code></pre>
+
+            <pre class="code-panel" id="codePanel-health" role="tabpanel" aria-labelledby="ctab-health" hidden><code>.\dist\engine\freeFOAMEngine.exe --port 18080
+
+Invoke-RestMethod -Uri "http://127.0.0.1:18080/api/health"
+
+POST http://127.0.0.1:18080/api/cad/rpc
+Content-Type: application/octet-stream
+Body: FlatBuffers ff.cad.CadRpcRequest -&gt; CADM binary mesh stream</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="roadmap">
+      <div class="container">
+        <div class="roadmap-grid">
+          <div class="roadmap-box">
+            <span class="eyebrow">Public Roadmap</span>
+            <h2>What Ships Next</h2>
+            <p>Development tracks live in the repository roadmap and GitHub Issues.</p>
+            <ul class="roadmap-list">
+              <li><span class="rm-tag rm-done">Shipped</span> Direct 3D CAD kernel (36/36 SMLib gate), IGES canonicalization, AB-2 brand &amp; 5s boot splash, GPL-3.0 release v0.1.0.</li>
+              <li><span class="rm-tag rm-next">Next</span> Technical Documentation Portal covering every <code>ff.cad</code> RPC op, OpenFOAM dictionary emitter, and plugin/workflow guide.</li>
+              <li><span class="rm-tag rm-plan">Planned</span> Enhanced NURBS Shell/Offset robustness, multi-region CHT meshing workflows, and automated Windows CI installers.</li>
+            </ul>
+            <a class="inline-link" href="https://github.com/dentydinh/freeFOAM/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">
+              Read full ROADMAP.md on GitHub
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+
+          <div class="license-box">
+            <span class="eyebrow">Open Source &amp; Licensing</span>
+            <h2>GNU GPL-3.0 Copyleft</h2>
+            <p>freeFOAM Studio is free and open-source software licensed under the <strong>GNU General Public License v3.0</strong>. Derivative distributions must preserve source availability under GPL-3.0.</p>
+            <div class="license-links">
+              <a class="doc-link" href="https://github.com/dentydinh/freeFOAM/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE (GPL-3.0)</a>
+              <a class="doc-link" href="https://github.com/dentydinh/freeFOAM/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener noreferrer">THIRD_PARTY_NOTICES.md</a>
+              <a class="doc-link" href="https://github.com/dentydinh/freeFOAM/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md</a>
+              <a class="doc-link" href="https://github.com/dentydinh/freeFOAM/issues" target="_blank" rel="noopener noreferrer">Issue Tracker</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/freeFOAMLogo.svg" alt="" width="26" height="26">
+        <span>freeFOAM Studio · Maintained by <strong>Denty DINH</strong></span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/dentydinh/freeFOAM" target="_blank" rel="noopener noreferrer">Repository</a>
+        <a href="https://github.com/dentydinh/freeFOAM/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/dentydinh/freeFOAM/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GPL-3.0 License</a>
+        <a href="https://github.com/dentydinh" target="_blank" rel="noopener noreferrer">@dentydinh</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-size screenshot viewer" hidden>
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close full-size viewer">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
