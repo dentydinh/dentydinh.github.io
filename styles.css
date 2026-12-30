@@ -502,7 +502,8 @@ code {
   border-bottom: 1px solid var(--border);
 }
 
-.tab-btn {
+.tab-btn,
+.bench-btn {
   min-height: 40px;
   padding: 0 14px;
   font-family: var(--font-sans);
@@ -516,15 +517,37 @@ code {
   transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
 }
 
-.tab-btn:hover {
+.bench-btn {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 0.83rem;
+}
+
+.tab-btn:hover,
+.bench-btn:hover {
   color: var(--text);
   background: rgba(255, 255, 255, 0.04);
 }
 
-.tab-btn.is-active {
+.tab-btn.is-active,
+.bench-btn.is-active {
   color: var(--cyan);
   background: var(--cyan-bg);
   border-color: rgba(56, 189, 248, 0.35);
+}
+
+.benchmark-tabs {
+  gap: 6px;
+}
+
+.bench-metrics {
+  margin-top: 24px;
+}
+
+.bench-footer-link {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .showcase-stage {

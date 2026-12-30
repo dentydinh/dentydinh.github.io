@@ -10,7 +10,7 @@
   <meta property="og:description" content="Native Rust + C++20 desktop workstation for Direct 3D B-Rep modeling, meshing, and WSL2 OpenFOAM v2412 CFD simulation. GNU GPL-3.0.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dentydinh.github.io/">
-  <meta property="og:image" content="https://dentydinh.github.io/assets/screens/cad-pull-workspace.png">
+  <meta property="og:image" content="https://dentydinh.github.io/assets/venturi/04_cfmesh_throat_layers.png">
   <link rel="icon" type="image/svg+xml" href="assets/freeFOAMLogo.svg">
   <link rel="apple-touch-icon" href="assets/freeFOAMLogo256.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,6 +33,7 @@
 
       <nav class="site-nav" id="primaryNav" aria-label="Primary navigation">
         <a href="#workspace">Workspace</a>
+        <a href="#benchmark">Venturi Case</a>
         <a href="#features">Capabilities</a>
         <a href="#architecture">Architecture</a>
         <a href="#api">API &amp; Init</a>
@@ -44,9 +45,9 @@
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-primary btn-sm" id="navDownloadBtn" href="https://github.com/dentydinh/freeFOAM/releases/download/v0.1.0/freeFOAM-Studio-v0.1.0-win64.zip">
+        <a class="btn btn-primary btn-sm" id="navDownloadBtn" href="https://github.com/dentydinh/freeFOAM/releases/download/v0.1.1/freeFOAM-Studio-v0.1.1-win64.zip">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span id="navVersionText">Download v0.1.0</span>
+          <span id="navVersionText">Download v0.1.1</span>
         </a>
         <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -62,7 +63,7 @@
         <div class="hero-badges">
           <span class="pill pill-accent">
             <span class="status-dot" aria-hidden="true"></span>
-            <span id="heroReleaseBadge">v0.1.0 Preview</span>
+            <span id="heroReleaseBadge">v0.1.1 Release</span>
           </span>
           <span class="pill">GNU GPL-3.0</span>
           <span class="pill">Windows x64 + WSL2 OpenFOAM v2412</span>
@@ -80,25 +81,25 @@
         </p>
 
         <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" id="heroDownloadBtn" href="https://github.com/dentydinh/freeFOAM/releases/download/v0.1.0/freeFOAM-Studio-v0.1.0-win64.zip">
+          <a class="btn btn-primary btn-lg" id="heroDownloadBtn" href="https://github.com/dentydinh/freeFOAM/releases/download/v0.1.1/freeFOAM-Studio-v0.1.1-win64.zip">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span id="heroDownloadLabel">Download Windows x64 (56.8 MB)</span>
+            <span id="heroDownloadLabel">Download Windows x64 (57.1 MB)</span>
           </a>
           <a class="btn btn-secondary btn-lg" href="https://github.com/dentydinh/freeFOAM" target="_blank" rel="noopener noreferrer">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
             <span>Source on GitHub</span>
           </a>
-          <a class="btn btn-ghost btn-lg" href="#api">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            <span>API &amp; Init Reference</span>
+          <a class="btn btn-ghost btn-lg" href="#benchmark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>Venturi CFD Case</span>
           </a>
         </div>
 
         <div class="checksum-bar" aria-label="Release verification checksum">
           <span class="checksum-tag">SHA-256</span>
-          <code id="releaseSha" class="checksum-value">bf65f1a001410ffdb0ff1f020cf02610da9aeb8ab4776bdf0d9873a122a085e0</code>
+          <code id="releaseSha" class="checksum-value">13148f4de55d006953a5e34ad317f42fc72c99bd061572e4ba35a9b7bf722015</code>
           <button type="button" class="copy-chip" data-copy-target="releaseSha" aria-label="Copy SHA-256 checksum">Copy</button>
-          <a class="checksum-link" href="https://github.com/dentydinh/freeFOAM/releases/tag/v0.1.0" id="releaseNotesLink" target="_blank" rel="noopener noreferrer">Release Notes</a>
+          <a class="checksum-link" href="https://github.com/dentydinh/freeFOAM/releases/tag/v0.1.1" id="releaseNotesLink" target="_blank" rel="noopener noreferrer">Release Notes</a>
         </div>
 
         <dl class="metrics-strip">
@@ -174,7 +175,82 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="features">
+    <section class="section section-alt" id="benchmark">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">End-to-End Validation Case · ISO 5167</span>
+          <h2>Venturi Tube: Sketch → Revolve → cfMesh → simpleFoam → ParaView</h2>
+          <p>Built 100% natively in <strong>freeFOAM Studio v0.1.1</strong> (Water, <code>D = 100 mm</code>, <code>d = 50 mm</code>, <code>β = 0.5</code>, <code>Re_D ≈ 1.0×10⁵</code>, <code>kOmegaSST</code>). Walk through all 9 verified stages below or click the image to inspect full size.</p>
+        </div>
+
+        <div class="showcase-card">
+          <div class="showcase-tabs benchmark-tabs" role="tablist" aria-label="Venturi benchmark steps">
+            <button type="button" class="bench-btn is-active" role="tab" aria-selected="true" aria-controls="benchPanel" id="btab-1" data-bench="s1">1. 2D Sketch</button>
+            <button type="button" class="bench-btn" role="tab" aria-selected="false" aria-controls="benchPanel" id="btab-2" data-bench="s2">2. 3D Revolve</button>
+            <button type="button" class="bench-btn" role="tab" aria-selected="false" aria-controls="benchPanel" id="btab-3" data-bench="s3">3. Named Patch</button>
+            <button type="button" class="bench-btn" role="tab" aria-selected="false" aria-controls="benchPanel" id="btab-4" data-bench="s4">4. Crinkle Mesh &amp; checkMesh</button>
+            <button type="button" class="bench-btn" role="tab" aria-selected="false" aria-controls="benchPanel" id="btab-5" data-bench="s5">5. Residuals</button>
+            <button type="button" class="bench-btn" role="tab" aria-selected="false" aria-controls="benchPanel" id="btab-6" data-bench="s6">6. Velocity |U|</button>
+            <button type="button" class="bench-btn" role="tab" aria-selected="false" aria-controls="benchPanel" id="btab-7" data-bench="s7">7. Pressure p/ρ</button>
+            <button type="button" class="bench-btn" role="tab" aria-selected="false" aria-controls="benchPanel" id="btab-8" data-bench="s8">8. 3D Streamlines</button>
+            <button type="button" class="bench-btn" role="tab" aria-selected="false" aria-controls="benchPanel" id="btab-9" data-bench="s9">9. Bernoulli Chart</button>
+          </div>
+
+          <div class="showcase-stage" id="benchPanel" role="tabpanel" aria-labelledby="btab-1">
+            <button type="button" class="stage-zoom-btn" id="benchZoomBtn" aria-label="Expand Venturi benchmark image">
+              <img
+                id="benchImg"
+                src="assets/venturi/01_studio_sketch_2d.png"
+                alt="Step 1: 8-segment closed ISO 5167 Venturi half-profile sketched on Oxy plane inside freeFOAM Studio"
+                width="1440"
+                height="880"
+                loading="lazy"
+              >
+              <span class="zoom-hint" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                Inspect full size
+              </span>
+            </button>
+          </div>
+
+          <div class="showcase-caption">
+            <div class="caption-copy">
+              <h3 id="benchTitle">Step 1 — 2D Venturi Half-Profile Sketch (Oxy Plane)</h3>
+              <p id="benchDesc">8 closed SMLib SketchAddCurve segments defining the exact ISO 5167 Venturi profile: D = 100 mm inlet, 21° convergent cone, d = 50 mm throat, 7° diffuser, and 900 mm total length.</p>
+            </div>
+            <span class="caption-tag" id="benchTag">freeFOAM Studio · SMLib Sketch</span>
+          </div>
+        </div>
+
+        <dl class="metrics-strip bench-metrics">
+          <div class="metric-item">
+            <dt>cfMesh + Quality Gate</dt>
+            <dd>135,784 cells · Mesh OK</dd>
+          </div>
+          <div class="metric-item">
+            <dt>Mass Conservation</dt>
+            <dd>0.00013% imbalance</dd>
+          </div>
+          <div class="metric-item">
+            <dt>Throat Core Velocity</dt>
+            <dd>4.053 m/s (Cd ≈ 0.985)</dd>
+          </div>
+          <div class="metric-item">
+            <dt>Diffuser Recovery</dt>
+            <dd>~89% pressure recovery</dd>
+          </div>
+        </dl>
+
+        <div class="bench-footer-link">
+          <a class="inline-link" href="https://github.com/dentydinh/freeFOAM/tree/main/examples/venturiTube" target="_blank" rel="noopener noreferrer">
+            Download reproducible Venturi OpenFOAM case &amp; Allrun on GitHub
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Core Engineering Stack</span>
@@ -382,9 +458,9 @@ Body: FlatBuffers ff.cad.CadRpcRequest -&gt; CADM binary mesh stream</code></pre
             <h2>What Ships Next</h2>
             <p>Development tracks live in the repository roadmap and GitHub Issues.</p>
             <ul class="roadmap-list">
-              <li><span class="rm-tag rm-done">Shipped</span> Direct 3D CAD kernel (36/36 SMLib gate), IGES canonicalization, AB-2 brand &amp; 5s boot splash, GPL-3.0 release v0.1.0.</li>
-              <li><span class="rm-tag rm-next">Next</span> Technical Documentation Portal covering every <code>ff.cad</code> RPC op, OpenFOAM dictionary emitter, and plugin/workflow guide.</li>
-              <li><span class="rm-tag rm-plan">Planned</span> Enhanced NURBS Shell/Offset robustness, multi-region CHT meshing workflows, and automated Windows CI installers.</li>
+              <li><span class="rm-tag rm-done">Shipped</span> <strong>v0.1.1</strong>: 19 verified OpenFOAM/cfMesh/CAD/VTK fixes (#4–#22), faster model loading, ISO 5167 Venturi benchmark case, and clean host-path-free Windows release binaries.</li>
+              <li><span class="rm-tag rm-done">Shipped</span> <strong>v0.1.0</strong>: Direct 3D CAD kernel (36/36 SMLib gate), IGES canonicalization, AB-2 brand &amp; 5s boot splash, GPL-3.0 release.</li>
+              <li><span class="rm-tag rm-next">Next</span> <strong>v0.2.0</strong>: Power Select (AAG) &amp; Repair Defect Highlight, interactive <code>wgpu</code> contour/streamlines post-processing, and native Linux x64 support.</li>
             </ul>
             <a class="inline-link" href="https://github.com/dentydinh/freeFOAM/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">
               Read full ROADMAP.md on GitHub
